@@ -1,0 +1,179 @@
+# CyberTrace — AI-Assisted Forensic PDF Analysis
+
+OPCODE IMPACT 2026 | Hackathon Submission
+
+Team ID:OPC016
+
+## 1. Problem Statement
+
+PDF files are widely used for sharing documents, but they can contain suspicious elements such as embedded JavaScript, automatic actions, embedded files, suspicious links, and misleading file extensions. These elements can pose security risks when users open or process untrusted documents. Traditional PDF viewers may not provide sufficient information to help users understand these risks. CyberTrace addresses this problem by providing a browser-based tool that analyzes PDF files, identifies suspicious indicators, and presents understandable security findings.
+
+## 2. Solution Title
+
+CyberTrace — AI-Assisted Digital Forensics PDF Analysis Extension
+
+## 3. Solution Description
+
+CyberTrace is a Chrome Extension built using Manifest V3 that helps users analyze potentially unsafe PDF files through static analysis and evidence-based risk assessment. It examines file signatures, entropy, document metadata, and suspicious PDF structures to identify potential security threats. A rule-based risk engine calculates a score from 0 to 100 and categorizes the results into LOW, MEDIUM, HIGH, or CRITICAL risk levels. The extension provides an interactive dashboard displaying scan results and supports exporting detailed PDF forensic reports. An optional Gemini-powered backend provides additional explanations of the detected findings.
+
+### Key Features
+
+File Identity Verification: Checks file signatures to identify possible file-type mismatches.
+Entropy Analysis:Examines entropy values to identify unusual file-content patterns.
+Metadata Inspection:Extracts available PDF metadata for investigation.
+Suspicious Structure Detection:Identifies indicators such as JavaScript actions, automatic document actions, launch actions, embedded files, and suspicious URLs.
+Risk Assessment:Generates a risk score based on detected indicators.
+AI-Assisted Analysis: Provides optional AI-generated explanations of scan findings.
+Forensic Report Generation: Exports multi-page PDF reports containing analysis results and case information.
+Scan History and Settings:Uses Chrome local storage for supported preferences and scan data.
+
+## 4. Architecture Diagram
+
+![CyberTrace Architecture](docs/architecture.svg)
+
+### Workflow Explanation
+
+1.PDF Detection:The Chrome extension detects relevant PDF navigation.
+2.File Acquisition: The background service worker retrieves accessible file data and calculates a SHA-256 hash where supported.
+3.Static Analysis:The analysis module examines file identity, entropy, metadata, and PDF structure.
+4.Risk Assessment: A rule-based engine evaluates suspicious indicators and calculates the risk score.
+5.Results Visualization:The side-panel dashboard displays the risk level and supporting findings.
+6.Report Generation:Users can export a PDF forensic report for documentation and further investigation.
+7.AI Assistance:If configured, the optional Gemini backend provides additional explanations based on the scan results.
+
+The architecture separates browser interaction, file analysis, risk assessment, optional AI assistance, and report generation into dedicated components.
+
+## 5. Technology Stack
+
+* Frontend: HTML, CSS, JavaScript, Chrome Side Panel API
+* Backend: Node.js and Express.js (optional AI backend)
+* Database / Storage: Chrome Storage API (`chrome.storage.local`)
+* PDF Processing:PDF.js and pdf-lib
+* Analysis Engine:JavaScript-based static analysis and rule-based risk scoring
+* File Integrity:Web Crypto API (SHA-256)
+* AI Integration:Google Gemini API (optional)
+* Browser Platform: Google Chrome Extension Manifest V3
+* Testing:Node.js built-in test runner and project evaluation scripts
+* Development Tools: Visual Studio Code, Chrome DevTools, Git, and npm
+
+## 6. Quick Start Guide
+
+### Prerequisites
+
+* Google Chrome version 116 or later
+* Node.js 20 or later recommended
+* npm package manager
+* Visual Studio Code (recommended)
+* Internet connection for dependency installation and optional AI features
+
+### Installation & Execution
+
+**Step 1: Download the project**
+
+Download and extract the CyberTrace project ZIP file to your computer.
+
+**Step 2: Open the project**
+
+Open the extracted `CYBERTRACE V3` folder in Visual Studio Code.
+
+**Step 3: Install dependencies**
+
+Open the terminal in the project root and execute:
+
+```bash
+npm install
+```
+
+**Step 4: Run project tests**
+
+```bash
+npm test
+```
+
+**Step 5: Run the evaluation script**
+
+```bash
+npm run eval
+```
+
+**Step 6: Load the Chrome extension**
+
+1. Open Google Chrome.
+2. Navigate to `chrome://extensions`.
+3. Enable **Developer mode**.
+4. Click **Load unpacked**.
+5. Select the project folder containing `manifest.json`.
+6. Open a PDF in Chrome and use the CyberTrace extension to inspect the available analysis results.
+
+### Optional AI Backend Setup
+
+To enable Gemini-assisted explanations:
+
+1. Open a terminal in the `backend` directory.
+2. Install the backend dependencies:
+
+```bash
+npm install
+```
+
+3. Copy `.env.example` to `.env`.
+4. Configure the required environment variables, including `GEMINI_API_KEY` and `CYBERTRACE_API_TOKEN`.
+5. Start the backend:
+
+```bash
+npm start
+```
+
+**Important:** Keep API keys and tokens private. Do not upload your `.env` file or expose the backend publicly without appropriate security configuration.
+
+## 7. Output Screenshots
+
+![CyberTrace Output Preview](docs/Output1.jpg)
+![CyberTrace Output Preview](docs/Output2.jpg)
+![CyberTrace Output Preview](docs/Output3.jpg)
+
+
+
+### Output Description
+
+CyberTrace presents an interactive dashboard showing the analyzed PDF's risk level, file identity information, entropy indicators, and important findings. Users can review the evidence contributing to the risk assessment and generate a PDF forensic report for documentation and further analysis.
+
+The output is intended to help users understand potential PDF security concerns through a clear and organized interface.
+
+## 8. Future Scope
+
+* Integrate trusted file-hash reputation services to improve file assessment.
+* Expand analysis capabilities to support additional document formats.
+* Improve suspicious PDF structure detection and evidence extraction.
+* Add CSV and JSON export options for structured forensic evidence.
+* Introduce customizable forensic report templates.
+* Improve the accuracy of risk scoring using larger, independently evaluated datasets.
+* Add multilingual support and accessibility improvements.
+* Explore integration with isolated malware analysis environments.
+* Enhance AI-generated explanations while maintaining evidence-based analysis.
+
+## 9. Team Contributions
+
+Update the following table with your actual team members and their contributions before submission.
+
+| Member Name       | Contribution                                                                 |
+| -----------       | ---------------------------------------------------------------------------  |
+| [Anjana JS]       | Chrome extension setup, PDF detection, and background workflow               |
+| [Abhijith K]      | Static analysis, metadata extraction, entropy analysis, and risk assessment  |
+| [Vismaya Prasanth]| Frontend dashboard development and AI integration                            |
+| [Jayasurya KJ]    | PDF report generation, testing, evaluation, and documentation                |
+
+## 10. Tools Used
+
+| Tool / Platform               | Purpose / Why Used                                                                           |
+| :---------------------------- | :------------------------------------------------------------------------------------------- |
+| Visual Studio Code            | Writing, editing, and managing project code                                                  |
+| Google Chrome                 | Running and testing the browser extension                                                    |
+| Chrome DevTools               | Debugging extension functionality and inspecting errors                                      |
+| Node.js                       | Running the optional backend and development scripts                                         |
+| npm                           | Installing dependencies and executing project scripts                                        |
+| PDF.js                        | Supporting PDF parsing and document inspection                                               |
+| pdf-lib                       | Generating PDF forensic reports                                                              |
+| Google Gemini API             | Providing optional AI-assisted explanations of analysis results                              |
+| Git                           | Version control and collaborative development                                                |
+| AI Coding Assistant (if used) | Supporting development, debugging, and code understanding, with outputs reviewed by the team |
